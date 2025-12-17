@@ -44,11 +44,13 @@ export default function ScanScreen() {
     try {
       await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
       const photo = await cameraRef.current.takePictureAsync({
-        quality: 0.8,
+        quality: 0.9,
         base64: true,
       });
-      if (photo?.uri) {
-        navigation.navigate("Processing", { imageUri: photo.uri });
+      if (photo?.uri && photo?.base64) {
+        navigation.navigate("Processing", { imageUri: photo.uri, base64: photo.base64 });
+      } else if (photo?.uri) {
+        Alert.alert("오류", "이미지 인코딩에 실패했습니다. 다시 시도해주세요.");
       }
     } catch (error) {
       Alert.alert("오류", "사진 촬영에 실패했습니다. 다시 시도해주세요.");
@@ -61,12 +63,17 @@ export default function ScanScreen() {
     try {
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ["images"],
-        quality: 0.8,
+        quality: 0.9,
         base64: true,
       });
 
-      if (!result.canceled && result.assets[0]?.uri) {
-        navigation.navigate("Processing", { imageUri: result.assets[0].uri });
+      if (!result.canceled && result.assets[0]?.uri && result.assets[0]?.base64) {
+        navigation.navigate("Processing", { 
+          imageUri: result.assets[0].uri, 
+          base64: result.assets[0].base64 
+        });
+      } else if (!result.canceled && result.assets[0]?.uri) {
+        Alert.alert("오류", "이미지 인코딩에 실패했습니다. 다시 시도해주세요.");
       }
     } catch (error) {
       Alert.alert("오류", "사진 선택에 실패했습니다. 다시 시도해주세요.");

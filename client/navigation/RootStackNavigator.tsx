@@ -6,7 +6,7 @@ import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
   Main: undefined;
-  Processing: { imageUri: string };
+  Processing: { imageUri: string; base64: string };
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();

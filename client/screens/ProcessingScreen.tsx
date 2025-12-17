@@ -16,7 +16,6 @@ import Animated, {
   Easing,
 } from "react-native-reanimated";
 import { useMutation } from "@tanstack/react-query";
-import * as FileSystem from "expo-file-system";
 
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
@@ -24,7 +23,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { RootStackParamList } from "@/navigation/RootStackNavigator";
 import { store, analyzeNutrient, NutrientResult, ScanResult } from "@/lib/store";
-import { apiRequest, getApiUrl } from "@/lib/query-client";
+import { apiRequest } from "@/lib/query-client";
 
 type ProcessingRouteProp = RouteProp<RootStackParamList, "Processing">;
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
@@ -42,7 +41,7 @@ export default function ProcessingScreen() {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute<ProcessingRouteProp>();
-  const { imageUri } = route.params;
+  const { imageUri, base64 } = route.params;
 
   const [statusIndex, setStatusIndex] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -135,18 +134,12 @@ export default function ProcessingScreen() {
   });
 
   useEffect(() => {
-    const analyze = async () => {
-      try {
-        const base64 = await FileSystem.readAsStringAsync(imageUri, {
-          encoding: "base64",
-        });
-        analysisMutation.mutate(base64);
-      } catch (err) {
-        setError("이미지를 읽을 수 없습니다. 다시 시도해주세요.");
-      }
-    };
-    analyze();
-  }, [imageUri]);
+    if (base64) {
+      analysisMutation.mutate(base64);
+    } else {
+      setError("이미지 데이터가 없습니다. 다시 촬영해주세요.");
+    }
+  }, [base64]);
 
   return (
     <ThemedView style={[styles.container, { paddingTop: insets.top + 60 }]}>
