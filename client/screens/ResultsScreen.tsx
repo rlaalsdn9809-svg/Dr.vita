@@ -16,7 +16,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
-import { store, ScanResult, NutrientResult, AnalysisSummary, getNutrientNameKo } from "@/lib/store";
+import { store, ScanResult, NutrientResult, AnalysisSummary, getNutrientNameKo, getAgeGroup } from "@/lib/store";
 
 type ResultsParamList = {
   Results: { scanId: string };
@@ -198,9 +198,20 @@ export default function ResultsScreen() {
   }
 
   const summary = store.getSummary(scan.nutrients);
+  const profile = store.getProfile();
+  const ageGroupLabel = getAgeGroup(profile.age);
 
   const renderHeader = () => (
     <View style={styles.header}>
+      <View style={[styles.userInfoBanner, { backgroundColor: `${theme.link}15` }]}>
+        <Feather name="user" size={16} color={theme.link} />
+        <ThemedText type="body" style={{ color: theme.link, marginLeft: Spacing.sm }}>
+          {profile.displayName || "사용자"}, {profile.age}세 ({profile.gender === "male" ? "남성" : "여성"})
+        </ThemedText>
+        <ThemedText type="caption" style={{ color: theme.textSecondary, marginLeft: Spacing.sm }}>
+          기준: {ageGroupLabel}세 권장량
+        </ThemedText>
+      </View>
       <View style={styles.productInfo}>
         <ThemedText type="h3">{scan.productName}</ThemedText>
         <ThemedText type="small" style={{ color: theme.textSecondary }}>
@@ -329,6 +340,14 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   header: {
+    marginBottom: Spacing.lg,
+  },
+  userInfoBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
+    borderRadius: BorderRadius.md,
     marginBottom: Spacing.lg,
   },
   productInfo: {
