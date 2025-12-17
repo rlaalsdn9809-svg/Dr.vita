@@ -1,7 +1,7 @@
 export interface UserProfile {
   displayName: string;
   age: number;
-  gender: "male" | "female" | "other";
+  gender: "male" | "female";
 }
 
 export const NUTRIENT_NAMES_KO: Record<string, string> = {
@@ -299,13 +299,13 @@ export function getAgeGroup(age: number): string {
   return "default";
 }
 
-export function getRDA(nutrientName: string, age: number, gender: "male" | "female" | "other"): { rda: number; ul: number | null } {
+export function getRDA(nutrientName: string, age: number, gender: "male" | "female"): { rda: number; ul: number | null } {
   const nutrientData = RDA_DATA[nutrientName];
   if (!nutrientData) {
     return { rda: 100, ul: null };
   }
   
-  const genderKey = gender === "other" ? "male" : gender;
+  const genderKey = gender;
   const ageGroup = getAgeGroup(age);
   
   const ageData = nutrientData[ageGroup] || nutrientData["default"];

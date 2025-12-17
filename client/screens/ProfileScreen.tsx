@@ -18,12 +18,11 @@ import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { store, UserProfile } from "@/lib/store";
 
-type Gender = "male" | "female" | "other";
+type Gender = "male" | "female";
 
 const GENDER_OPTIONS: { value: Gender; label: string }[] = [
   { value: "male", label: "남성" },
   { value: "female", label: "여성" },
-  { value: "other", label: "기타" },
 ];
 
 export default function ProfileScreen() {
@@ -121,14 +120,28 @@ export default function ProfileScreen() {
           >
             <Feather name="minus" size={24} color={theme.text} />
           </Pressable>
-          <View
+          <TextInput
             style={[
-              styles.ageDisplay,
-              { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+              styles.ageInput,
+              {
+                backgroundColor: theme.backgroundDefault,
+                borderColor: theme.border,
+                color: theme.text,
+              },
             ]}
-          >
-            <ThemedText type="h3">{age}</ThemedText>
-          </View>
+            value={age.toString()}
+            onChangeText={(text) => {
+              const num = parseInt(text, 10);
+              if (!isNaN(num) && num >= 1 && num <= 120) {
+                setAge(num);
+              } else if (text === "") {
+                setAge(1);
+              }
+            }}
+            keyboardType="number-pad"
+            textAlign="center"
+            maxLength={3}
+          />
           <Pressable
             onPress={() => handleAgeChange(1)}
             style={({ pressed }) => [
@@ -237,13 +250,13 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  ageDisplay: {
+  ageInput: {
     flex: 1,
     height: Spacing.inputHeight,
     borderRadius: BorderRadius.md,
     borderWidth: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    fontSize: 20,
+    fontWeight: "600",
   },
   genderContainer: {
     flexDirection: "row",
