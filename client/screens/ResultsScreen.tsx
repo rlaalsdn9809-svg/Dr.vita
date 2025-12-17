@@ -8,7 +8,8 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
-import { useRoute, RouteProp, useFocusEffect } from "@react-navigation/native";
+import { useRoute, RouteProp, useFocusEffect, useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
@@ -16,9 +17,14 @@ import { ThemedView } from "@/components/ThemedView";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { store, ScanResult, NutrientResult, AnalysisSummary } from "@/lib/store";
-import { ScanStackParamList } from "@/navigation/ScanStackNavigator";
 
-type ResultsRouteProp = RouteProp<ScanStackParamList, "Results">;
+type ResultsParamList = {
+  Results: { scanId: string };
+  Solution: { scanId: string };
+};
+
+type ResultsRouteProp = RouteProp<ResultsParamList, "Results">;
+type NavigationProp = NativeStackNavigationProp<ResultsParamList>;
 
 interface NutrientCardProps {
   nutrient: NutrientResult;
@@ -165,11 +171,16 @@ export default function ResultsScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
   const { theme } = useTheme();
+  const navigation = useNavigation<NavigationProp>();
   const route = useRoute<ResultsRouteProp>();
   const { scanId } = route.params;
 
   const [scan, setScan] = useState<ScanResult | null>(null);
   const [selectedNutrient, setSelectedNutrient] = useState<NutrientResult | null>(null);
+
+  const handleNextPress = () => {
+    navigation.navigate("Solution", { scanId });
+  };
 
   useFocusEffect(
     useCallback(() => {
@@ -204,12 +215,23 @@ export default function ResultsScreen() {
   );
 
   const renderFooter = () => (
-    <View style={[styles.disclaimer, { backgroundColor: `${theme.warning}15` }]}>
-      <Feather name="info" size={16} color={theme.warning} />
-      <ThemedText type="caption" style={[styles.disclaimerText, { color: theme.textSecondary }]}>
-        본 분석은 정보 제공 목적이며 의학적 조언이 아닙니다. 영양제 섭취를 변경하기 전에
-        반드시 의료 전문가와 상담하시기 바랍니다.
-      </ThemedText>
+    <View>
+      <View style={[styles.disclaimer, { backgroundColor: `${theme.warning}15` }]}>
+        <Feather name="info" size={16} color={theme.warning} />
+        <ThemedText type="caption" style={[styles.disclaimerText, { color: theme.textSecondary }]}>
+          본 분석은 정보 제공 목적이며 의학적 조언이 아닙니다. 영양제 섭취를 변경하기 전에
+          반드시 의료 전문가와 상담하시기 바랍니다.
+        </ThemedText>
+      </View>
+      <Pressable
+        onPress={handleNextPress}
+        style={[styles.nextButton, { backgroundColor: theme.link }]}
+      >
+        <ThemedText type="body" style={styles.nextButtonText}>
+          솔루션 보기
+        </ThemedText>
+        <Feather name="arrow-right" size={20} color="#FFFFFF" />
+      </Pressable>
     </View>
   );
 
@@ -426,5 +448,18 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.sm,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: "rgba(0,0,0,0.1)",
+  },
+  nextButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    height: 56,
+    borderRadius: BorderRadius.full,
+    marginTop: Spacing.xl,
+    gap: Spacing.sm,
+  },
+  nextButtonText: {
+    color: "#FFFFFF",
+    fontWeight: "600",
   },
 });
