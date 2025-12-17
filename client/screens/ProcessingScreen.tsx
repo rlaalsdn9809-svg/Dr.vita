@@ -7,6 +7,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation, useRoute, RouteProp, CommonActions } from "@react-navigation/native";
+import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import Animated, {
   useSharedValue,
@@ -48,6 +49,13 @@ export default function ProcessingScreen() {
   const hasNavigated = useRef(false);
 
   const rotation = useSharedValue(0);
+
+  useEffect(() => {
+    activateKeepAwakeAsync();
+    return () => {
+      deactivateKeepAwake();
+    };
+  }, []);
 
   useEffect(() => {
     rotation.value = withRepeat(
@@ -187,6 +195,11 @@ export default function ProcessingScreen() {
             >
               {STATUS_MESSAGES[statusIndex]}
             </ThemedText>
+            <View style={[styles.warningBanner, { backgroundColor: `${theme.warning}15` }]}>
+              <ThemedText type="caption" style={[styles.warningText, { color: theme.warning }]}>
+                분석이 완료될 때까지 화면을 유지해 주세요
+              </ThemedText>
+            </View>
           </>
         )}
       </View>
@@ -239,5 +252,15 @@ const styles = StyleSheet.create({
   errorText: {
     textAlign: "center",
     marginBottom: Spacing.xl,
+  },
+  warningBanner: {
+    marginTop: Spacing.xl,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.md,
+    borderRadius: BorderRadius.md,
+  },
+  warningText: {
+    textAlign: "center",
+    fontWeight: "500",
   },
 });
