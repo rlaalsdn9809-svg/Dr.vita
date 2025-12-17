@@ -154,7 +154,7 @@ export const RDA_DATA: Record<string, Record<string, { male: number; female: num
     default: { male: 55, female: 55, ul: 400 },
   },
   "Copper": {
-    default: { male: 0.9, female: 0.9, ul: 10 },
+    default: { male: 800, female: 800, ul: 10000 },
   },
   "Manganese": {
     default: { male: 2.3, female: 1.8, ul: 11 },
