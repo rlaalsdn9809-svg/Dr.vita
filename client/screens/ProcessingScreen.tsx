@@ -81,7 +81,7 @@ export default function ProcessingScreen() {
 
       const profile = store.getProfile();
       const nutrients: NutrientResult[] = data.nutrients.map((n: any) => {
-        const analysis = analyzeNutrient(n.name, n.amount, profile);
+        const analysis = analyzeNutrient(n.name, n.amount, n.unit, profile);
         return {
           name: n.name,
           amount: n.amount,

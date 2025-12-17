@@ -4,6 +4,58 @@ export interface UserProfile {
   gender: "male" | "female" | "other";
 }
 
+const RDA_UNITS: Record<string, string> = {
+  "Vitamin A": "mcg",
+  "Vitamin C": "mg",
+  "Vitamin D": "mcg",
+  "Vitamin E": "mg",
+  "Vitamin K": "mcg",
+  "Vitamin B1": "mg",
+  "Vitamin B2": "mg",
+  "Vitamin B3": "mg",
+  "Vitamin B5": "mg",
+  "Vitamin B6": "mg",
+  "Vitamin B7": "mcg",
+  "Vitamin B9": "mcg",
+  "Vitamin B12": "mcg",
+  "Calcium": "mg",
+  "Iron": "mg",
+  "Magnesium": "mg",
+  "Zinc": "mg",
+  "Selenium": "mcg",
+  "Copper": "mcg",
+  "Manganese": "mg",
+  "Chromium": "mcg",
+  "Molybdenum": "mcg",
+  "Iodine": "mcg",
+  "Potassium": "mg",
+  "Phosphorus": "mg",
+};
+
+function convertToRDAUnit(amount: number, fromUnit: string, nutrientName: string): number {
+  const targetUnit = RDA_UNITS[nutrientName];
+  if (!targetUnit) return amount;
+  
+  const normalizedFrom = fromUnit.toLowerCase().replace("μg", "mcg");
+  
+  if (normalizedFrom === targetUnit) return amount;
+  
+  if (normalizedFrom === "mg" && targetUnit === "mcg") {
+    return amount * 1000;
+  }
+  if (normalizedFrom === "mcg" && targetUnit === "mg") {
+    return amount / 1000;
+  }
+  if (normalizedFrom === "g" && targetUnit === "mg") {
+    return amount * 1000;
+  }
+  if (normalizedFrom === "g" && targetUnit === "mcg") {
+    return amount * 1000000;
+  }
+  
+  return amount;
+}
+
 export interface NutrientResult {
   name: string;
   amount: number;
@@ -209,16 +261,18 @@ export function getRDA(nutrientName: string, age: number, gender: "male" | "fema
 export function analyzeNutrient(
   name: string,
   amount: number,
+  unit: string,
   profile: UserProfile
 ): { status: "adequate" | "deficient" | "excessive"; rdaValue: number; ulValue: number | null; dailyValue: number } {
   const { rda, ul } = getRDA(name, profile.age, profile.gender);
-  const dailyValue = Math.round((amount / rda) * 100);
+  const convertedAmount = convertToRDAUnit(amount, unit, name);
+  const dailyValue = Math.round((convertedAmount / rda) * 100);
   
   let status: "adequate" | "deficient" | "excessive" = "adequate";
   
   if (dailyValue < 80) {
     status = "deficient";
-  } else if (ul && amount > ul) {
+  } else if (ul && convertedAmount > ul) {
     status = "excessive";
   } else if (dailyValue > 150 && !ul) {
     status = "excessive";
