@@ -1,3 +1,5 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
 export interface UserProfile {
   displayName: string;
   age: number;
@@ -143,6 +145,12 @@ export interface AnalysisSummary {
   excessive: number;
 }
 
+const STORAGE_KEYS = {
+  PROFILE: "dr_vita_profile",
+  HISTORY: "dr_vita_history",
+  ONBOARDING: "dr_vita_onboarding",
+};
+
 const defaultProfile: UserProfile = {
   displayName: "",
   age: 30,
@@ -153,18 +161,63 @@ let userProfile: UserProfile = { ...defaultProfile };
 let scanHistory: ScanResult[] = [];
 let currentScan: ScanResult | null = null;
 let onboardingComplete: boolean = false;
+let isLoaded: boolean = false;
+
+const saveToStorage = async () => {
+  try {
+    await Promise.all([
+      AsyncStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(userProfile)),
+      AsyncStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(scanHistory)),
+      AsyncStorage.setItem(STORAGE_KEYS.ONBOARDING, JSON.stringify(onboardingComplete)),
+    ]);
+  } catch (error) {
+    console.error("Failed to save to storage:", error);
+  }
+};
+
+export const loadFromStorage = async (): Promise<void> => {
+  if (isLoaded) return;
+  
+  try {
+    const [profileData, historyData, onboardingData] = await Promise.all([
+      AsyncStorage.getItem(STORAGE_KEYS.PROFILE),
+      AsyncStorage.getItem(STORAGE_KEYS.HISTORY),
+      AsyncStorage.getItem(STORAGE_KEYS.ONBOARDING),
+    ]);
+    
+    if (profileData) {
+      userProfile = JSON.parse(profileData);
+    }
+    if (historyData) {
+      const parsed = JSON.parse(historyData);
+      scanHistory = parsed.map((item: any) => ({
+        ...item,
+        createdAt: new Date(item.createdAt),
+      }));
+    }
+    if (onboardingData) {
+      onboardingComplete = JSON.parse(onboardingData);
+    }
+    
+    isLoaded = true;
+  } catch (error) {
+    console.error("Failed to load from storage:", error);
+  }
+};
 
 export const store = {
   getProfile: (): UserProfile => ({ ...userProfile }),
   
   setProfile: (profile: Partial<UserProfile>): void => {
     userProfile = { ...userProfile, ...profile };
+    saveToStorage();
   },
   
   isOnboardingComplete: (): boolean => onboardingComplete,
   
   completeOnboarding: (): void => {
     onboardingComplete = true;
+    saveToStorage();
   },
   
   getHistory: (): ScanResult[] => [...scanHistory],
@@ -172,6 +225,7 @@ export const store = {
   addScan: (scan: ScanResult): void => {
     scanHistory = [scan, ...scanHistory];
     currentScan = scan;
+    saveToStorage();
   },
   
   getScan: (id: string): ScanResult | undefined => {
@@ -183,6 +237,7 @@ export const store = {
     if (currentScan?.id === id) {
       currentScan = null;
     }
+    saveToStorage();
   },
   
   getCurrentScan: (): ScanResult | null => currentScan,
@@ -200,6 +255,8 @@ export const store = {
       { adequate: 0, deficient: 0, excessive: 0 }
     );
   },
+  
+  isLoaded: (): boolean => isLoaded,
 };
 
 // 한국인 영양소 섭취기준 (KDRIs 2020) 기반 RDA 데이터
