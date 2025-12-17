@@ -4,6 +4,47 @@ export interface UserProfile {
   gender: "male" | "female" | "other";
 }
 
+export const NUTRIENT_NAMES_KO: Record<string, string> = {
+  "Vitamin A": "비타민 A",
+  "Vitamin C": "비타민 C",
+  "Vitamin D": "비타민 D",
+  "Vitamin E": "비타민 E",
+  "Vitamin K": "비타민 K",
+  "Vitamin B1": "비타민 B1 (티아민)",
+  "Vitamin B2": "비타민 B2 (리보플라빈)",
+  "Vitamin B3": "비타민 B3 (나이아신)",
+  "Vitamin B5": "비타민 B5 (판토텐산)",
+  "Vitamin B6": "비타민 B6",
+  "Vitamin B7": "비타민 B7 (비오틴)",
+  "Vitamin B9": "비타민 B9 (엽산)",
+  "Vitamin B12": "비타민 B12",
+  "Calcium": "칼슘",
+  "Iron": "철분",
+  "Magnesium": "마그네슘",
+  "Zinc": "아연",
+  "Selenium": "셀레늄",
+  "Copper": "구리",
+  "Manganese": "망간",
+  "Chromium": "크롬",
+  "Molybdenum": "몰리브덴",
+  "Iodine": "요오드",
+  "Potassium": "칼륨",
+  "Phosphorus": "인",
+  "Sodium": "나트륨",
+  "Chloride": "염소",
+  "Boron": "붕소",
+  "Lutein": "루테인",
+  "Lycopene": "리코펜",
+  "Omega-3": "오메가-3",
+  "Omega-6": "오메가-6",
+  "Coenzyme Q10": "코엔자임 Q10",
+  "Choline": "콜린",
+};
+
+export function getNutrientNameKo(englishName: string): string {
+  return NUTRIENT_NAMES_KO[englishName] || englishName;
+}
+
 const RDA_UNITS: Record<string, string> = {
   "Vitamin A": "mcg",
   "Vitamin C": "mg",

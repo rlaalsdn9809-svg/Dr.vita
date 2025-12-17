@@ -14,7 +14,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
-import { store, ScanResult, NutrientResult } from "@/lib/store";
+import { store, ScanResult, NutrientResult, getNutrientNameKo } from "@/lib/store";
 import { getNutrientInfo, NutrientHealthInfo } from "@/lib/nutrientInfo";
 
 type SolutionParamList = {
@@ -59,7 +59,7 @@ function NutrientSolutionCard({
             <Feather name={statusIcon as any} size={20} color={statusColor} />
           </View>
           <View style={styles.cardTitleContent}>
-            <ThemedText type="h4">{nutrient.name}</ThemedText>
+            <ThemedText type="h4">{getNutrientNameKo(nutrient.name)}</ThemedText>
             <ThemedText type="caption" style={{ color: statusColor }}>
               {statusLabel} - 권장량의 {nutrient.dailyValue}%
             </ThemedText>

@@ -16,7 +16,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
-import { store, ScanResult, NutrientResult, AnalysisSummary } from "@/lib/store";
+import { store, ScanResult, NutrientResult, AnalysisSummary, getNutrientNameKo } from "@/lib/store";
 
 type ResultsParamList = {
   Results: { scanId: string };
@@ -64,7 +64,7 @@ function NutrientCard({ nutrient, theme, onPress }: NutrientCardProps) {
     >
       <View style={styles.nutrientHeader}>
         <ThemedText type="h4" style={styles.nutrientName}>
-          {nutrient.name}
+          {getNutrientNameKo(nutrient.name)}
         </ThemedText>
         <View style={[styles.statusBadge, { backgroundColor: `${config.color}20` }]}>
           <Feather name={config.icon} size={14} color={config.color} />
@@ -276,7 +276,7 @@ export default function ResultsScreen() {
             {selectedNutrient && (
               <>
                 <View style={styles.modalHeader}>
-                  <ThemedText type="h3">{selectedNutrient.name}</ThemedText>
+                  <ThemedText type="h3">{getNutrientNameKo(selectedNutrient.name)}</ThemedText>
                   <Pressable onPress={() => setSelectedNutrient(null)}>
                     <Feather name="x" size={24} color={theme.text} />
                   </Pressable>
