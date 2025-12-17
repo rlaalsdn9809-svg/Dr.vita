@@ -16,7 +16,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
-import { store, ScanResult, AnalysisSummary } from "@/lib/store";
+import { store, ScanResult, AnalysisSummary, getAgeGroup } from "@/lib/store";
 import { HistoryStackParamList } from "@/navigation/HistoryStackNavigator";
 
 type NavigationProp = NativeStackNavigationProp<HistoryStackParamList>;
@@ -45,6 +45,7 @@ interface HistoryCardProps {
 
 function HistoryCard({ item, onPress, theme }: HistoryCardProps) {
   const summary = store.getSummary(item.nutrients);
+  const profile = store.getProfile();
 
   return (
     <Pressable
@@ -56,9 +57,17 @@ function HistoryCard({ item, onPress, theme }: HistoryCardProps) {
     >
       <View style={styles.cardContent}>
         <View style={styles.cardHeader}>
-          <ThemedText type="h4" numberOfLines={1} style={styles.productName}>
-            {item.productName || "영양제"}
-          </ThemedText>
+          <View style={styles.productTitleContainer}>
+            <ThemedText type="h4" numberOfLines={1} style={styles.productName}>
+              {item.productName || "영양제"}
+            </ThemedText>
+            <View style={[styles.userBadge, { backgroundColor: `${theme.link}15` }]}>
+              <Feather name="user" size={12} color={theme.link} />
+              <ThemedText type="caption" style={{ color: theme.link, marginLeft: 4 }}>
+                {profile.displayName || "사용자"}, {profile.age}세
+              </ThemedText>
+            </View>
+          </View>
           <Feather name="chevron-right" size={20} color={theme.textSecondary} />
         </View>
         <ThemedText
@@ -192,9 +201,20 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
   },
-  productName: {
+  productTitleContainer: {
     flex: 1,
     marginRight: Spacing.sm,
+  },
+  productName: {
+    marginBottom: Spacing.xs,
+  },
+  userBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: Spacing.sm,
+    paddingVertical: 2,
+    borderRadius: BorderRadius.sm,
+    alignSelf: "flex-start",
   },
   date: {
     marginTop: Spacing.xs,
