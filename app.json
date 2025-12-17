@@ -1,19 +1,19 @@
 {
   "expo": {
-    "name": "NutriScan",
-    "slug": "nutriscan",
+    "name": "Dr.vita",
+    "slug": "drvita",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "nutriscan",
+    "scheme": "drvita",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.nutriscan.app",
+      "bundleIdentifier": "com.drvita.app",
       "infoPlist": {
-        "NSCameraUsageDescription": "NutriScan needs camera access to scan supplement labels",
-        "NSPhotoLibraryUsageDescription": "NutriScan needs photo library access to upload supplement label images"
+        "NSCameraUsageDescription": "Dr.vita가 영양제 라벨을 스캔하려면 카메라 접근 권한이 필요합니다",
+        "NSPhotoLibraryUsageDescription": "Dr.vita가 영양제 라벨 이미지를 업로드하려면 사진 접근 권한이 필요합니다"
       }
     },
     "android": {
@@ -25,7 +25,7 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.nutriscan.app",
+      "package": "com.drvita.app",
       "permissions": [
         "android.permission.CAMERA"
       ]
@@ -51,13 +51,13 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "NutriScan needs camera access to scan supplement labels"
+          "cameraPermission": "Dr.vita가 영양제 라벨을 스캔하려면 카메라 접근 권한이 필요합니다"
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "NutriScan needs photo library access to upload supplement label images"
+          "photosPermission": "Dr.vita가 영양제 라벨 이미지를 업로드하려면 사진 접근 권한이 필요합니다"
         }
       ]
     ],

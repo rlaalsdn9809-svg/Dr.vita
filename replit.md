@@ -1,7 +1,7 @@
-# NutriScan - Vitamin Label Analyzer
+# Dr.vita - 영양제 라벨 분석기
 
 ## Overview
-NutriScan is a mobile application that analyzes vitamin and supplement labels using OCR technology. Users can scan or upload photos of Supplement Facts labels to get personalized nutritional analysis based on their age and gender.
+Dr.vita는 OCR 기술을 활용하여 영양제 라벨을 분석하는 모바일 앱입니다. 사용자가 영양성분표 사진을 촬영하거나 업로드하면 나이와 성별에 맞춘 맞춤형 영양 분석을 제공합니다.
 
 ## Current State
 - **Status**: MVP Complete

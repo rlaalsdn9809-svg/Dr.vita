@@ -115,7 +115,7 @@ export default function ScanScreen() {
             type="body"
             style={[styles.permissionText, { color: theme.textSecondary }]}
           >
-            뉴트리스캔이 영양제 라벨을 스캔하려면 카메라 권한이 필요합니다.
+            Dr.vita가 영양제 라벨을 스캔하려면 카메라 권한이 필요합니다.
             계속하려면 카메라 권한을 허용해주세요.
           </ThemedText>
           <Button onPress={requestPermission} style={styles.permissionButton}>
