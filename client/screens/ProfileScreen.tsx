@@ -1,26 +1,274 @@
+import React, { useState, useCallback } from "react";
+import {
+  View,
+  StyleSheet,
+  Pressable,
+  TextInput,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useHeaderHeight } from "@react-navigation/elements";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
+import { useFocusEffect } from "@react-navigation/native";
+import { Feather } from "@expo/vector-icons";
+import * as Haptics from "expo-haptics";
 
 import { KeyboardAwareScrollViewCompat } from "@/components/KeyboardAwareScrollViewCompat";
+import { ThemedText } from "@/components/ThemedText";
+import { Button } from "@/components/Button";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing } from "@/constants/theme";
+import { Spacing, BorderRadius } from "@/constants/theme";
+import { store, UserProfile } from "@/lib/store";
+
+type Gender = "male" | "female" | "other";
+
+const GENDER_OPTIONS: { value: Gender; label: string }[] = [
+  { value: "male", label: "Male" },
+  { value: "female", label: "Female" },
+  { value: "other", label: "Other" },
+];
 
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
-  const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
   const { theme } = useTheme();
+
+  const [displayName, setDisplayName] = useState("");
+  const [age, setAge] = useState(30);
+  const [gender, setGender] = useState<Gender>("male");
+  const [saved, setSaved] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      const profile = store.getProfile();
+      setDisplayName(profile.displayName);
+      setAge(profile.age);
+      setGender(profile.gender);
+      setSaved(false);
+    }, [])
+  );
+
+  const handleAgeChange = (delta: number) => {
+    const newAge = Math.min(120, Math.max(1, age + delta));
+    setAge(newAge);
+    Haptics.selectionAsync();
+  };
+
+  const handleGenderChange = (value: Gender) => {
+    setGender(value);
+    Haptics.selectionAsync();
+  };
+
+  const handleSave = async () => {
+    store.setProfile({ displayName, age, gender });
+    await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2000);
+  };
 
   return (
     <KeyboardAwareScrollViewCompat
       style={{ flex: 1, backgroundColor: theme.backgroundRoot }}
-      contentContainerStyle={{
-        paddingTop: headerHeight + Spacing.xl,
-        paddingBottom: tabBarHeight + Spacing.xl,
-        paddingHorizontal: Spacing.lg,
-      }}
+      contentContainerStyle={[
+        styles.content,
+        {
+          paddingTop: Spacing.lg,
+          paddingBottom: tabBarHeight + Spacing.xl,
+        },
+      ]}
       scrollIndicatorInsets={{ bottom: insets.bottom }}
-    />
+    >
+      <View style={styles.avatarContainer}>
+        <View
+          style={[
+            styles.avatar,
+            { backgroundColor: theme.backgroundSecondary },
+          ]}
+        >
+          <Feather name="user" size={48} color={theme.primary} />
+        </View>
+      </View>
+
+      <View style={styles.section}>
+        <ThemedText type="label" style={[styles.label, { color: theme.textSecondary }]}>
+          Display Name (Optional)
+        </ThemedText>
+        <TextInput
+          style={[
+            styles.input,
+            {
+              backgroundColor: theme.backgroundDefault,
+              color: theme.text,
+              borderColor: theme.border,
+            },
+          ]}
+          value={displayName}
+          onChangeText={setDisplayName}
+          placeholder="Enter your name"
+          placeholderTextColor={theme.textSecondary}
+        />
+      </View>
+
+      <View style={styles.section}>
+        <ThemedText type="label" style={[styles.label, { color: theme.textSecondary }]}>
+          Age
+        </ThemedText>
+        <View style={styles.ageContainer}>
+          <Pressable
+            onPress={() => handleAgeChange(-1)}
+            style={({ pressed }) => [
+              styles.ageButton,
+              { backgroundColor: theme.backgroundDefault, opacity: pressed ? 0.7 : 1 },
+            ]}
+          >
+            <Feather name="minus" size={24} color={theme.text} />
+          </Pressable>
+          <View
+            style={[
+              styles.ageDisplay,
+              { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+            ]}
+          >
+            <ThemedText type="h3">{age}</ThemedText>
+          </View>
+          <Pressable
+            onPress={() => handleAgeChange(1)}
+            style={({ pressed }) => [
+              styles.ageButton,
+              { backgroundColor: theme.backgroundDefault, opacity: pressed ? 0.7 : 1 },
+            ]}
+          >
+            <Feather name="plus" size={24} color={theme.text} />
+          </Pressable>
+        </View>
+      </View>
+
+      <View style={styles.section}>
+        <ThemedText type="label" style={[styles.label, { color: theme.textSecondary }]}>
+          Gender
+        </ThemedText>
+        <View style={styles.genderContainer}>
+          {GENDER_OPTIONS.map((option) => (
+            <Pressable
+              key={option.value}
+              onPress={() => handleGenderChange(option.value)}
+              style={({ pressed }) => [
+                styles.genderButton,
+                {
+                  backgroundColor:
+                    gender === option.value
+                      ? theme.primary
+                      : theme.backgroundDefault,
+                  borderColor:
+                    gender === option.value ? theme.primary : theme.border,
+                  opacity: pressed ? 0.8 : 1,
+                },
+              ]}
+            >
+              <ThemedText
+                type="body"
+                style={{
+                  color: gender === option.value ? "#FFFFFF" : theme.text,
+                  fontWeight: gender === option.value ? "600" : "400",
+                }}
+              >
+                {option.label}
+              </ThemedText>
+            </Pressable>
+          ))}
+        </View>
+      </View>
+
+      <View style={styles.infoCard}>
+        <View style={styles.infoHeader}>
+          <Feather name="info" size={18} color={theme.primary} />
+          <ThemedText type="label" style={{ color: theme.primary, marginLeft: Spacing.sm }}>
+            Why we need this info
+          </ThemedText>
+        </View>
+        <ThemedText type="small" style={{ color: theme.textSecondary }}>
+          Age and gender help us calculate personalized Recommended Daily Allowances
+          (RDA) for your nutritional analysis. Nutritional needs vary by demographic.
+        </ThemedText>
+      </View>
+
+      <Button onPress={handleSave} style={styles.saveButton}>
+        {saved ? "Saved!" : "Save Profile"}
+      </Button>
+    </KeyboardAwareScrollViewCompat>
   );
 }
+
+const styles = StyleSheet.create({
+  content: {
+    paddingHorizontal: Spacing.lg,
+  },
+  avatarContainer: {
+    alignItems: "center",
+    marginBottom: Spacing.xl,
+  },
+  avatar: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  section: {
+    marginBottom: Spacing.lg,
+  },
+  label: {
+    marginBottom: Spacing.sm,
+  },
+  input: {
+    height: Spacing.inputHeight,
+    borderRadius: BorderRadius.md,
+    borderWidth: 1,
+    paddingHorizontal: Spacing.lg,
+    fontSize: 16,
+  },
+  ageContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.md,
+  },
+  ageButton: {
+    width: 48,
+    height: 48,
+    borderRadius: BorderRadius.md,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  ageDisplay: {
+    flex: 1,
+    height: Spacing.inputHeight,
+    borderRadius: BorderRadius.md,
+    borderWidth: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  genderContainer: {
+    flexDirection: "row",
+    gap: Spacing.sm,
+  },
+  genderButton: {
+    flex: 1,
+    height: Spacing.inputHeight,
+    borderRadius: BorderRadius.md,
+    borderWidth: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  infoCard: {
+    padding: Spacing.lg,
+    borderRadius: BorderRadius.md,
+    backgroundColor: "rgba(74, 144, 226, 0.1)",
+    marginBottom: Spacing.xl,
+  },
+  infoHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: Spacing.sm,
+  },
+  saveButton: {
+    marginTop: Spacing.md,
+  },
+});
