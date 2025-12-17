@@ -12,7 +12,7 @@ export function HeaderTitle() {
         style={styles.icon}
         resizeMode="contain"
       />
-      <ThemedText style={styles.title}>NutriScan</ThemedText>
+      <ThemedText style={styles.title}>Dr.vita</ThemedText>
     </View>
   );
 }

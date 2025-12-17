@@ -13,17 +13,37 @@ export function useScreenOptions({
 }: UseScreenOptionsParams = {}): NativeStackNavigationOptions {
   const { theme, isDark } = useTheme();
 
+  if (transparent) {
+    return {
+      headerTitleAlign: "center",
+      headerTransparent: true,
+      headerBlurEffect: isDark ? "dark" : "light",
+      headerTintColor: theme.text,
+      headerStyle: {
+        backgroundColor: Platform.select({
+          ios: undefined,
+          android: theme.backgroundRoot,
+          web: "transparent",
+        }),
+      },
+      gestureEnabled: true,
+      gestureDirection: "horizontal",
+      fullScreenGestureEnabled: isLiquidGlassAvailable() ? false : true,
+      contentStyle: {
+        backgroundColor: theme.backgroundRoot,
+      },
+    };
+  }
+
   return {
     headerTitleAlign: "center",
-    headerTransparent: transparent,
-    headerBlurEffect: isDark ? "dark" : "light",
+    headerTransparent: false,
     headerTintColor: theme.text,
     headerStyle: {
-      backgroundColor: Platform.select({
-        ios: undefined,
-        android: theme.backgroundRoot,
-        web: theme.backgroundRoot,
-      }),
+      backgroundColor: theme.backgroundRoot,
+    },
+    headerTitleStyle: {
+      color: theme.text,
     },
     gestureEnabled: true,
     gestureDirection: "horizontal",

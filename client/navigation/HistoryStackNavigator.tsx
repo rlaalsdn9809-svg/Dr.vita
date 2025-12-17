@@ -20,14 +20,14 @@ export default function HistoryStackNavigator() {
         name="History"
         component={HistoryScreen}
         options={{
-          headerTitle: "History",
+          headerTitle: "기록",
         }}
       />
       <Stack.Screen
         name="Results"
         component={ResultsScreen}
         options={{
-          headerTitle: "Analysis Results",
+          headerTitle: "분석 결과",
         }}
       />
     </Stack.Navigator>

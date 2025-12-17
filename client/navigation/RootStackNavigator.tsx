@@ -26,7 +26,7 @@ export default function RootStackNavigator() {
         component={ProcessingScreen}
         options={{
           presentation: "modal",
-          headerTitle: "Analyzing",
+          headerTitle: "분석 중",
         }}
       />
     </Stack.Navigator>
