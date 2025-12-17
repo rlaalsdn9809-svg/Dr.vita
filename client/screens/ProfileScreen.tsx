@@ -46,7 +46,8 @@ export default function ProfileScreen() {
   );
 
   const handleAgeChange = (delta: number) => {
-    const newAge = Math.min(120, Math.max(1, age + delta));
+    const currentAge = age === 0 ? 1 : age;
+    const newAge = Math.min(120, Math.max(1, currentAge + delta));
     setAge(newAge);
     Haptics.selectionAsync();
   };
@@ -57,7 +58,9 @@ export default function ProfileScreen() {
   };
 
   const handleSave = async () => {
-    store.setProfile({ displayName, age, gender });
+    const validAge = age < 1 ? 1 : age;
+    store.setProfile({ displayName, age: validAge, gender });
+    setAge(validAge);
     await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
@@ -129,12 +132,19 @@ export default function ProfileScreen() {
                 color: theme.text,
               },
             ]}
-            value={age.toString()}
+            value={age === 0 ? "" : age.toString()}
             onChangeText={(text) => {
-              const num = parseInt(text, 10);
-              if (!isNaN(num) && num >= 1 && num <= 120) {
-                setAge(num);
-              } else if (text === "") {
+              if (text === "") {
+                setAge(0);
+              } else {
+                const num = parseInt(text, 10);
+                if (!isNaN(num) && num >= 0 && num <= 120) {
+                  setAge(num);
+                }
+              }
+            }}
+            onBlur={() => {
+              if (age === 0 || age < 1) {
                 setAge(1);
               }
             }}
