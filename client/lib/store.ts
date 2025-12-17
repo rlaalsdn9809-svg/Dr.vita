@@ -152,12 +152,19 @@ const defaultProfile: UserProfile = {
 let userProfile: UserProfile = { ...defaultProfile };
 let scanHistory: ScanResult[] = [];
 let currentScan: ScanResult | null = null;
+let onboardingComplete: boolean = false;
 
 export const store = {
   getProfile: (): UserProfile => ({ ...userProfile }),
   
   setProfile: (profile: Partial<UserProfile>): void => {
     userProfile = { ...userProfile, ...profile };
+  },
+  
+  isOnboardingComplete: (): boolean => onboardingComplete,
+  
+  completeOnboarding: (): void => {
+    onboardingComplete = true;
   },
   
   getHistory: (): ScanResult[] => [...scanHistory],
