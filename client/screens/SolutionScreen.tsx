@@ -257,8 +257,7 @@ export default function SolutionScreen() {
       <View style={[styles.disclaimer, { backgroundColor: `${theme.warning}15` }]}>
         <Feather name="info" size={16} color={theme.warning} />
         <ThemedText type="caption" style={[styles.disclaimerText, { color: theme.textSecondary }]}>
-          본 정보는 일반적인 건강 정보 제공 목적이며 의학적 조언이 아닙니다. 
-          영양제 섭취를 변경하기 전에 반드시 의료 전문가와 상담하시기 바랍니다.
+          본 정보는 일반적인 건강 정보 제공 목적이며 의학적 조언이 아닙니다.
         </ThemedText>
       </View>
     </ScrollView>
