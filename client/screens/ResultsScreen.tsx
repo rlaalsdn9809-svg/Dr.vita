@@ -31,17 +31,17 @@ function NutrientCard({ nutrient, theme, onPress }: NutrientCardProps) {
     adequate: {
       icon: "check-circle" as const,
       color: theme.success,
-      label: "Adequate",
+      label: "적정",
     },
     deficient: {
       icon: "alert-triangle" as const,
       color: theme.warning,
-      label: "Deficient",
+      label: "부족",
     },
     excessive: {
       icon: "x-circle" as const,
       color: theme.danger,
-      label: "Excessive",
+      label: "과다",
     },
   };
 
@@ -74,7 +74,7 @@ function NutrientCard({ nutrient, theme, onPress }: NutrientCardProps) {
           <ThemedText style={{ color: theme.textSecondary }}> {nutrient.unit}</ThemedText>
         </ThemedText>
         <ThemedText type="small" style={{ color: theme.textSecondary }}>
-          {nutrient.dailyValue}% DV
+          일일권장량의 {nutrient.dailyValue}%
         </ThemedText>
       </View>
 
@@ -103,7 +103,7 @@ function NutrientCard({ nutrient, theme, onPress }: NutrientCardProps) {
             0%
           </ThemedText>
           <ThemedText type="caption" style={{ color: theme.textSecondary }}>
-            100% RDA
+            100% 권장량
           </ThemedText>
           <ThemedText type="caption" style={{ color: theme.textSecondary }}>
             200%
@@ -130,7 +130,7 @@ function Summary({ summary, theme }: SummaryProps) {
           {summary.adequate}
         </ThemedText>
         <ThemedText type="caption" style={{ color: theme.textSecondary }}>
-          Adequate
+          적정
         </ThemedText>
       </View>
       <View style={styles.summaryDivider} />
@@ -142,7 +142,7 @@ function Summary({ summary, theme }: SummaryProps) {
           {summary.deficient}
         </ThemedText>
         <ThemedText type="caption" style={{ color: theme.textSecondary }}>
-          Deficient
+          부족
         </ThemedText>
       </View>
       <View style={styles.summaryDivider} />
@@ -154,7 +154,7 @@ function Summary({ summary, theme }: SummaryProps) {
           {summary.excessive}
         </ThemedText>
         <ThemedText type="caption" style={{ color: theme.textSecondary }}>
-          Excessive
+          과다
         </ThemedText>
       </View>
     </View>
@@ -181,7 +181,7 @@ export default function ResultsScreen() {
   if (!scan) {
     return (
       <ThemedView style={styles.loadingContainer}>
-        <ThemedText>Loading...</ThemedText>
+        <ThemedText>로딩 중...</ThemedText>
       </ThemedView>
     );
   }
@@ -193,12 +193,12 @@ export default function ResultsScreen() {
       <View style={styles.productInfo}>
         <ThemedText type="h3">{scan.productName}</ThemedText>
         <ThemedText type="small" style={{ color: theme.textSecondary }}>
-          Serving: {scan.servingSize}
+          1회 섭취량: {scan.servingSize}
         </ThemedText>
       </View>
       <Summary summary={summary} theme={theme} />
       <ThemedText type="label" style={[styles.sectionTitle, { color: theme.textSecondary }]}>
-        Nutrient Breakdown
+        영양소 상세 분석
       </ThemedText>
     </View>
   );
@@ -207,9 +207,8 @@ export default function ResultsScreen() {
     <View style={[styles.disclaimer, { backgroundColor: `${theme.warning}15` }]}>
       <Feather name="info" size={16} color={theme.warning} />
       <ThemedText type="caption" style={[styles.disclaimerText, { color: theme.textSecondary }]}>
-        This analysis is for informational purposes only and does not constitute
-        medical advice. Please consult a healthcare professional before making
-        changes to your supplement regimen.
+        본 분석은 정보 제공 목적이며 의학적 조언이 아닙니다. 영양제 섭취를 변경하기 전에
+        반드시 의료 전문가와 상담하시기 바랍니다.
       </ThemedText>
     </View>
   );
@@ -263,7 +262,7 @@ export default function ResultsScreen() {
                 </View>
                 <View style={styles.modalRow}>
                   <ThemedText type="body" style={{ color: theme.textSecondary }}>
-                    Your Intake
+                    섭취량
                   </ThemedText>
                   <ThemedText type="h4">
                     {selectedNutrient.amount} {selectedNutrient.unit}
@@ -271,7 +270,7 @@ export default function ResultsScreen() {
                 </View>
                 <View style={styles.modalRow}>
                   <ThemedText type="body" style={{ color: theme.textSecondary }}>
-                    Recommended (RDA)
+                    일일권장량 (RDA)
                   </ThemedText>
                   <ThemedText type="h4">
                     {selectedNutrient.rdaValue} {selectedNutrient.unit}
@@ -280,7 +279,7 @@ export default function ResultsScreen() {
                 {selectedNutrient.ulValue && (
                   <View style={styles.modalRow}>
                     <ThemedText type="body" style={{ color: theme.textSecondary }}>
-                      Upper Limit (UL)
+                      상한섭취량 (UL)
                     </ThemedText>
                     <ThemedText type="h4">
                       {selectedNutrient.ulValue} {selectedNutrient.unit}
@@ -289,7 +288,7 @@ export default function ResultsScreen() {
                 )}
                 <View style={styles.modalRow}>
                   <ThemedText type="body" style={{ color: theme.textSecondary }}>
-                    Daily Value
+                    권장량 대비
                   </ThemedText>
                   <ThemedText type="h4">{selectedNutrient.dailyValue}%</ThemedText>
                 </View>

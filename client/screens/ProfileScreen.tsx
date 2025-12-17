@@ -21,9 +21,9 @@ import { store, UserProfile } from "@/lib/store";
 type Gender = "male" | "female" | "other";
 
 const GENDER_OPTIONS: { value: Gender; label: string }[] = [
-  { value: "male", label: "Male" },
-  { value: "female", label: "Female" },
-  { value: "other", label: "Other" },
+  { value: "male", label: "남성" },
+  { value: "female", label: "여성" },
+  { value: "other", label: "기타" },
 ];
 
 export default function ProfileScreen() {
@@ -89,7 +89,7 @@ export default function ProfileScreen() {
 
       <View style={styles.section}>
         <ThemedText type="label" style={[styles.label, { color: theme.textSecondary }]}>
-          Display Name (Optional)
+          이름 (선택)
         </ThemedText>
         <TextInput
           style={[
@@ -102,14 +102,14 @@ export default function ProfileScreen() {
           ]}
           value={displayName}
           onChangeText={setDisplayName}
-          placeholder="Enter your name"
+          placeholder="이름을 입력하세요"
           placeholderTextColor={theme.textSecondary}
         />
       </View>
 
       <View style={styles.section}>
         <ThemedText type="label" style={[styles.label, { color: theme.textSecondary }]}>
-          Age
+          나이
         </ThemedText>
         <View style={styles.ageContainer}>
           <Pressable
@@ -143,7 +143,7 @@ export default function ProfileScreen() {
 
       <View style={styles.section}>
         <ThemedText type="label" style={[styles.label, { color: theme.textSecondary }]}>
-          Gender
+          성별
         </ThemedText>
         <View style={styles.genderContainer}>
           {GENDER_OPTIONS.map((option) => (
@@ -181,17 +181,17 @@ export default function ProfileScreen() {
         <View style={styles.infoHeader}>
           <Feather name="info" size={18} color={theme.primary} />
           <ThemedText type="label" style={{ color: theme.primary, marginLeft: Spacing.sm }}>
-            Why we need this info
+            이 정보가 필요한 이유
           </ThemedText>
         </View>
         <ThemedText type="small" style={{ color: theme.textSecondary }}>
-          Age and gender help us calculate personalized Recommended Daily Allowances
-          (RDA) for your nutritional analysis. Nutritional needs vary by demographic.
+          나이와 성별에 따라 일일권장섭취량(RDA)이 다르게 적용됩니다.
+          정확한 영양 분석을 위해 프로필을 설정해주세요.
         </ThemedText>
       </View>
 
       <Button onPress={handleSave} style={styles.saveButton}>
-        {saved ? "Saved!" : "Save Profile"}
+        {saved ? "저장 완료!" : "프로필 저장"}
       </Button>
     </KeyboardAwareScrollViewCompat>
   );

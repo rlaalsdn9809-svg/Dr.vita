@@ -27,13 +27,13 @@ function formatDate(date: Date): string {
   const days = Math.floor(diff / (1000 * 60 * 60 * 24));
 
   if (days === 0) {
-    return `Today at ${date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+    return `오늘 ${date.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })}`;
   } else if (days === 1) {
-    return `Yesterday at ${date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+    return `어제 ${date.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })}`;
   } else if (days < 7) {
-    return `${days} days ago`;
+    return `${days}일 전`;
   } else {
-    return date.toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
+    return date.toLocaleDateString("ko-KR", { month: "long", day: "numeric", year: "numeric" });
   }
 }
 
@@ -57,7 +57,7 @@ function HistoryCard({ item, onPress, theme }: HistoryCardProps) {
       <View style={styles.cardContent}>
         <View style={styles.cardHeader}>
           <ThemedText type="h4" numberOfLines={1} style={styles.productName}>
-            {item.productName || "Supplement"}
+            {item.productName || "영양제"}
           </ThemedText>
           <Feather name="chevron-right" size={20} color={theme.textSecondary} />
         </View>
@@ -136,13 +136,14 @@ export default function HistoryScreen() {
         <Feather name="clock" size={48} color={theme.textSecondary} />
       </View>
       <ThemedText type="h4" style={styles.emptyTitle}>
-        No Scans Yet
+        스캔 기록이 없습니다
       </ThemedText>
       <ThemedText
         type="body"
         style={[styles.emptyText, { color: theme.textSecondary }]}
       >
-        Your scan history will appear here. Start by scanning a supplement label.
+        영양제 라벨을 스캔하면 이곳에 기록이 표시됩니다.
+        스캔 탭에서 시작해보세요.
       </ThemedText>
     </View>
   );

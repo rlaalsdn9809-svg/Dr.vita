@@ -30,11 +30,11 @@ type ProcessingRouteProp = RouteProp<RootStackParamList, "Processing">;
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 const STATUS_MESSAGES = [
-  "Capturing label...",
-  "Analyzing image...",
-  "Extracting nutrients...",
-  "Calculating values...",
-  "Preparing results...",
+  "라벨 캡처 중...",
+  "이미지 분석 중...",
+  "영양소 추출 중...",
+  "수치 계산 중...",
+  "결과 준비 중...",
 ];
 
 export default function ProcessingScreen() {
@@ -94,8 +94,8 @@ export default function ProcessingScreen() {
       const scan: ScanResult = {
         id: Date.now().toString(),
         createdAt: new Date(),
-        productName: data.productName || "Supplement",
-        servingSize: data.servingSize || "1 tablet",
+        productName: data.productName || "영양제",
+        servingSize: data.servingSize || "1정",
         servingsPerContainer: data.servingsPerContainer || "30",
         nutrients,
         imageUri,
@@ -130,7 +130,7 @@ export default function ProcessingScreen() {
       );
     },
     onError: (err: Error) => {
-      setError(err.message || "Failed to analyze label. Please try again.");
+      setError(err.message || "라벨 분석에 실패했습니다. 다시 시도해주세요.");
     },
   });
 
@@ -142,7 +142,7 @@ export default function ProcessingScreen() {
         });
         analysisMutation.mutate(base64);
       } catch (err) {
-        setError("Failed to read image. Please try again.");
+        setError("이미지를 읽을 수 없습니다. 다시 시도해주세요.");
       }
     };
     analyze();
@@ -171,7 +171,7 @@ export default function ProcessingScreen() {
               <ThemedText style={{ fontSize: 40 }}>!</ThemedText>
             </View>
             <ThemedText type="h3" style={styles.title}>
-              Analysis Failed
+              분석 실패
             </ThemedText>
             <ThemedText
               type="body"
@@ -186,7 +186,7 @@ export default function ProcessingScreen() {
               <ActivityIndicator size="large" color={theme.primary} />
             </Animated.View>
             <ThemedText type="h3" style={styles.title}>
-              Analyzing Label
+              라벨 분석 중
             </ThemedText>
             <ThemedText
               type="body"

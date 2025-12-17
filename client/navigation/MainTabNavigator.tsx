@@ -49,7 +49,7 @@ export default function MainTabNavigator() {
         name="HistoryTab"
         component={HistoryStackNavigator}
         options={{
-          title: "History",
+          title: "기록",
           tabBarIcon: ({ color, size }) => (
             <Feather name="clock" size={size} color={color} />
           ),
@@ -59,7 +59,7 @@ export default function MainTabNavigator() {
         name="ScanTab"
         component={ScanStackNavigator}
         options={{
-          title: "Scan",
+          title: "스캔",
           tabBarIcon: ({ color, size }) => (
             <Feather name="camera" size={size} color={color} />
           ),
@@ -69,7 +69,7 @@ export default function MainTabNavigator() {
         name="ProfileTab"
         component={ProfileStackNavigator}
         options={{
-          title: "Profile",
+          title: "프로필",
           tabBarIcon: ({ color, size }) => (
             <Feather name="user" size={size} color={color} />
           ),

@@ -51,7 +51,7 @@ export default function ScanScreen() {
         navigation.navigate("Processing", { imageUri: photo.uri });
       }
     } catch (error) {
-      Alert.alert("Error", "Failed to capture photo. Please try again.");
+      Alert.alert("오류", "사진 촬영에 실패했습니다. 다시 시도해주세요.");
     } finally {
       setIsCapturing(false);
     }
@@ -69,7 +69,7 @@ export default function ScanScreen() {
         navigation.navigate("Processing", { imageUri: result.assets[0].uri });
       }
     } catch (error) {
-      Alert.alert("Error", "Failed to select photo. Please try again.");
+      Alert.alert("오류", "사진 선택에 실패했습니다. 다시 시도해주세요.");
     }
   };
 
@@ -109,20 +109,20 @@ export default function ScanScreen() {
             <Feather name="camera-off" size={48} color={theme.textSecondary} />
           </View>
           <ThemedText type="h3" style={styles.permissionTitle}>
-            Camera Access Required
+            카메라 권한이 필요합니다
           </ThemedText>
           <ThemedText
             type="body"
             style={[styles.permissionText, { color: theme.textSecondary }]}
           >
-            NutriScan needs camera access to scan supplement labels. Please enable
-            camera permissions to continue.
+            뉴트리스캔이 영양제 라벨을 스캔하려면 카메라 권한이 필요합니다.
+            계속하려면 카메라 권한을 허용해주세요.
           </ThemedText>
           <Button onPress={requestPermission} style={styles.permissionButton}>
-            Enable Camera
+            카메라 허용하기
           </Button>
           <Pressable onPress={handleGallery} style={styles.galleryLink}>
-            <ThemedText type="link">Or select from gallery</ThemedText>
+            <ThemedText type="link">또는 갤러리에서 선택</ThemedText>
           </Pressable>
         </View>
       </View>
@@ -177,7 +177,7 @@ export default function ScanScreen() {
           <ThemedText
             style={[styles.guideText, { color: "rgba(255,255,255,0.9)" }]}
           >
-            Position the Supplement Facts label within the frame
+            영양성분표를 프레임 안에 맞춰주세요
           </ThemedText>
         </View>
 
